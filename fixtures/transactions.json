@@ -1,0 +1,99 @@
+{
+  "clean_recurring_payment": {
+    "description": "Established counterparty, small recurring payment, full KYC — should NOT escalate to the model at all.",
+    "expectEscalation": false,
+    "input": {
+      "sourceAddress": "GABC1111111111111111111111111111111111111111111111111111111",
+      "counterpartyAddress": "GDEF2222222222222222222222222222222222222222222222222222222",
+      "amount": "50000000",
+      "asset": "XLM",
+      "timestamp": 1735689600,
+      "isFirstTimeCounterparty": false,
+      "counterpartyKycTier": "verified",
+      "sourceKycTier": "verified",
+      "recentCounterpartyHistory": [
+        { "timestamp": 1732924800, "amount": "50000000", "asset": "XLM" },
+        { "timestamp": 1730332800, "amount": "50000000", "asset": "XLM" }
+      ]
+    }
+  },
+  "clean_first_time_small_amount": {
+    "description": "First-time counterparty but a small, unremarkable amount — should NOT escalate.",
+    "expectEscalation": false,
+    "input": {
+      "sourceAddress": "GHIJ3333333333333333333333333333333333333333333333333333333",
+      "counterpartyAddress": "GKLM4444444444444444444444444444444444444444444444444444444",
+      "amount": "2500000",
+      "asset": "XLM",
+      "timestamp": 1735689600,
+      "isFirstTimeCounterparty": true,
+      "counterpartyKycTier": "basic"
+    }
+  },
+  "flagged_first_time_large_amount": {
+    "description": "First-time counterparty receiving an unusually large amount with no KYC tier — classic edge case.",
+    "expectEscalation": true,
+    "expectScoreAtLeast": 40,
+    "input": {
+      "sourceAddress": "GNOP5555555555555555555555555555555555555555555555555555555",
+      "counterpartyAddress": "GQRS6666666666666666666666666666666666666666666666666666666",
+      "amount": "50000000000",
+      "asset": "XLM",
+      "timestamp": 1735689600,
+      "isFirstTimeCounterparty": true,
+      "counterpartyKycTier": "none"
+    }
+  },
+  "flagged_rapid_structuring": {
+    "description": "Multiple rapid sequential transactions to the same counterparty within a short window — structuring pattern.",
+    "expectEscalation": true,
+    "expectScoreAtLeast": 30,
+    "input": {
+      "sourceAddress": "GTUV7777777777777777777777777777777777777777777777777777777",
+      "counterpartyAddress": "GWXY8888888888888888888888888888888888888888888888888888888",
+      "amount": "9000000",
+      "asset": "USDC:GA5ZSEJYB37JRQK7QF3JYUUNL2E5D7T3EWSXLJCVFQMSU3QSNM2X4B7B",
+      "timestamp": 1735689600,
+      "isFirstTimeCounterparty": false,
+      "counterpartyKycTier": "basic",
+      "recentCounterpartyHistory": [
+        { "timestamp": 1735689480, "amount": "9500000", "asset": "USDC:GA5ZSEJYB37JRQK7QF3JYUUNL2E5D7T3EWSXLJCVFQMSU3QSNM2X4B7B" },
+        { "timestamp": 1735689360, "amount": "9800000", "asset": "USDC:GA5ZSEJYB37JRQK7QF3JYUUNL2E5D7T3EWSXLJCVFQMSU3QSNM2X4B7B" },
+        { "timestamp": 1735689240, "amount": "9200000", "asset": "USDC:GA5ZSEJYB37JRQK7QF3JYUUNL2E5D7T3EWSXLJCVFQMSU3QSNM2X4B7B" }
+      ]
+    }
+  },
+  "flagged_scam_typology": {
+    "description": "Platform notes reference a drainer-contract approval pattern — known scam typology match.",
+    "expectEscalation": true,
+    "expectScoreAtLeast": 40,
+    "input": {
+      "sourceAddress": "GZAB9999999999999999999999999999999999999999999999999999999",
+      "counterpartyAddress": "GCDE0000000000000000000000000000000000000000000000000000000",
+      "amount": "15000000",
+      "asset": "XLM",
+      "timestamp": 1735689600,
+      "isFirstTimeCounterparty": true,
+      "counterpartyKycTier": "none",
+      "platformNotes": "User reported this contract requested an unusually broad token approval right after a support DM — possible drainer approval scam."
+    }
+  },
+  "flagged_rule_layer_note": {
+    "description": "Passed the allowlist/denylist gate but the rule layer left a note about watchlist adjacency — worth a second look.",
+    "expectEscalation": true,
+    "input": {
+      "sourceAddress": "GFGH1111222233334444555566667777888899990000111122223333444",
+      "counterpartyAddress": "GIJK5555666677778888999900001111222233334444555566667777888",
+      "amount": "8000000",
+      "asset": "XLM",
+      "timestamp": 1735689600,
+      "isFirstTimeCounterparty": false,
+      "counterpartyKycTier": "basic",
+      "ruleCheckContext": {
+        "source": "stellar-compliance-kit",
+        "passedRuleChecks": true,
+        "notes": ["counterparty address shares a funding source with a tier-2 watchlist entry"]
+      }
+    }
+  }
+}

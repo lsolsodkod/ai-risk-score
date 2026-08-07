@@ -1,0 +1,35 @@
+{
+  "name": "stellar-ai-risk-score",
+  "version": "0.1.0",
+  "description": "ADVISORY-ONLY AI risk-scoring layer for Stellar/Soroban transactions — complements rule-based allowlist/denylist compliance primitives (e.g. stellar-compliance-kit) by scoring ambiguous edge cases for human/platform review. Never blocks transactions.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "type": "commonjs",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "ts-node test/run-fixtures.ts && jest --passWithNoTests",
+    "test:fixtures": "ts-node test/run-fixtures.ts",
+    "lint": "tsc --noEmit -p tsconfig.json"
+  },
+  "keywords": [
+    "stellar",
+    "soroban",
+    "compliance",
+    "risk-scoring",
+    "advisory",
+    "ai"
+  ],
+  "author": "Churchill",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/jest": "^29.5.12",
+    "@types/node": "^20.14.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.4",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
